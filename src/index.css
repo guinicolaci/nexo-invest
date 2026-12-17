@@ -1,22 +1,20 @@
 @import "tailwindcss";
 
-@theme inline {
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+@theme {
   --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-html {
-  background: #f6f4ef;
-  color: #13261e;
-  scroll-behavior: smooth;
+:root {
+  color-scheme: light;
 }
 
-body {
-  font-family: var(--font-sans);
-  overflow-x: clip;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-:focus-visible {
-  outline: 2px solid #13261e;
-  outline-offset: 3px;
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
