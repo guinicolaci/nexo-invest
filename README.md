@@ -58,8 +58,8 @@ Suíte de calculadoras financeiras reais para investidores brasileiros, constru�
 ## Stack técnica
 
 - **React 19** + **TypeScript** + **Vite 6**
-- **Tailwind CSS v4**
-- **Framer Motion** + **Lucide React**
+- **shadcn/ui** (`Card`, `Tabs`, `Input`, `Button`, `Badge`, `Switch`, `Slider`, `Progress`, `Separator`) + **Radix UI**
+- **Tailwind CSS v4** + **Lucide React**
 - Motor matemático isolado em [`src/lib/finance.ts`](./src/lib/finance.ts)
 
 ## Como rodar localmente

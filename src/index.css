@@ -1,6 +1,21 @@
 @import "tailwindcss";
 
-@theme {
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -8,6 +23,21 @@
 
 :root {
   color-scheme: light;
+  --background: #f6f5f0;
+  --foreground: #121714;
+  --card: #ffffff;
+  --card-foreground: #121714;
+  --primary: #121714;
+  --primary-foreground: #f6f5f0;
+  --secondary: #efeee8;
+  --secondary-foreground: #1f2622;
+  --muted: #f0efe9;
+  --muted-foreground: #5b645f;
+  --accent: #e9e8e0;
+  --accent-foreground: #121714;
+  --border: #e2e0d8;
+  --input: #d8d5cc;
+  --ring: #1c5d3a;
 }
 
 .no-scrollbar::-webkit-scrollbar {
