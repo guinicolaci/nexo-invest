@@ -1,15 +1,10 @@
 import { useMemo, useState } from "react";
 import {
-  ArrowRightLeft,
   BookOpen,
-  Calculator,
-  Flame,
-  Landmark,
   Link2,
   Link2Off,
   RotateCcw,
   Sigma,
-  TrendingUp,
 } from "lucide-react";
 import { GrowthChart } from "./components/GrowthChart";
 import {
@@ -289,18 +284,15 @@ export default function App() {
         <div className="mx-auto max-w-[1160px] px-4 py-4 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary font-mono text-[15px] font-semibold text-primary-foreground">
-                N<span className="text-[#4ADE80]">.</span>
+              <div className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary font-mono text-[14px] font-semibold text-primary-foreground">
+                N<span className="text-[#69B384]">.</span>
               </div>
               <div>
-                <div className="flex items-center gap-2">
-                  <h1 className="font-serif text-[24px] leading-none text-foreground">
-                    Nexo Invest
-                  </h1>
-                  <Badge variant="emerald">Calculadora Real</Badge>
-                </div>
-                <p className="mt-0.5 text-[12.5px] text-muted-foreground">
-                  Selic, CDI, IPCA, IR/IOF regressivo, Fisher, FIRE, Bazin e Graham com fórmulas abertas.
+                <h1 className="font-serif text-[25px] leading-none text-foreground">
+                  Nexo Invest
+                </h1>
+                <p className="mt-1 text-[12px] text-muted-foreground">
+                  Selic, CDI, IPCA, IR/IOF regressivo, Fisher, FIRE, Bazin e Graham
                 </p>
               </div>
             </div>
@@ -443,14 +435,14 @@ export default function App() {
                 />
               </label>
 
-              <div className="col-span-2 flex flex-col justify-center rounded-lg border border-[#CCE0D2] bg-[#EDF5EF] px-3 py-1.5 sm:col-span-1">
-                <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#285A3B]">
+              <div className="col-span-2 flex flex-col justify-center rounded-md border border-border bg-card px-3 py-1.5 sm:col-span-1">
+                <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted-foreground">
                   Juro Real CDI
                 </span>
-                <span className="mt-0.5 font-mono text-[15px] font-semibold tabular-nums text-[#144327]">
+                <span className="mt-0.5 font-mono text-[15px] font-semibold tabular-nums text-[#1C5D3A]">
                   {formatPct(realCdiAnnual)} a.a.
                 </span>
-                <span className="font-mono text-[10px] text-[#3B6B4D]">
+                <span className="font-mono text-[10px] text-muted-foreground">
                   {formatPct(annualToMonthly(macro.cdi))} a.m. nominal
                 </span>
               </div>
@@ -461,27 +453,12 @@ export default function App() {
 
       <main className="mx-auto max-w-[1160px] px-4 py-6 sm:px-6 sm:py-7">
         <Tabs defaultValue="renda-fixa" className="space-y-6">
-          <TabsList className="w-full justify-start sm:w-auto">
-            <TabsTrigger value="renda-fixa">
-              <Landmark className="size-3.5" />
-              <span>Renda Fixa &amp; CDI</span>
-            </TabsTrigger>
-            <TabsTrigger value="compostos">
-              <TrendingUp className="size-3.5" />
-              <span>Juros Compostos</span>
-            </TabsTrigger>
-            <TabsTrigger value="fire">
-              <Flame className="size-3.5" />
-              <span>Independência (FIRE)</span>
-            </TabsTrigger>
-            <TabsTrigger value="acoes">
-              <Calculator className="size-3.5" />
-              <span>Ações &amp; FIIs</span>
-            </TabsTrigger>
-            <TabsTrigger value="conversor">
-              <ArrowRightLeft className="size-3.5" />
-              <span>Conversor &amp; IR</span>
-            </TabsTrigger>
+          <TabsList className="w-full justify-start">
+            <TabsTrigger value="renda-fixa">Renda Fixa &amp; CDI</TabsTrigger>
+            <TabsTrigger value="compostos">Juros Compostos</TabsTrigger>
+            <TabsTrigger value="fire">Independência (FIRE)</TabsTrigger>
+            <TabsTrigger value="acoes">Ações &amp; FIIs</TabsTrigger>
+            <TabsTrigger value="conversor">Conversor &amp; IR</TabsTrigger>
           </TabsList>
 
           {/* ================= RENDA FIXA & CDI ================= */}
@@ -628,8 +605,8 @@ export default function App() {
                   </div>
 
                   {rfIndex === "cdi" && (
-                    <div className="rounded-lg border border-[#CCE0D2] bg-[#F4F8F5] p-3 text-[12.5px] text-[#234330]">
-                      <p className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#3B6B4D]">
+                    <div className="rounded-lg border border-border bg-[#F7F6F1] p-3 text-[12.5px] text-foreground">
+                      <p className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-muted-foreground">
                         Equivalência Fiscal (IR {formatPct(rfIrForDays, 1)})
                       </p>
                       <p className="mt-1">
@@ -659,55 +636,49 @@ export default function App() {
               </Card>
 
               <div className="space-y-5 lg:col-span-7">
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  <Card className="border-primary bg-primary text-primary-foreground">
-                    <CardContent className="p-4">
-                      <p className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#A2ACA6]">
-                        Valor Líquido Final
-                      </p>
-                      <p className="mt-2 font-mono text-[22px] font-semibold tabular-nums text-white">
-                        {formatBRL(rfResult.netTotal)}
-                      </p>
-                      <p className="mt-1 font-mono text-[11.5px] text-[#7FE0A3]">
-                        +{formatBRL(rfResult.netYield)} lucro líquido
-                      </p>
-                    </CardContent>
-                  </Card>
+                <div className="grid grid-cols-1 divide-y divide-border overflow-hidden rounded-xl border border-border bg-card sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                  <div className="p-4">
+                    <p className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-muted-foreground">
+                      Valor Líquido Final
+                    </p>
+                    <p className="mt-2 font-mono text-[22px] font-semibold tabular-nums text-foreground">
+                      {formatBRL(rfResult.netTotal)}
+                    </p>
+                    <p className="mt-1 font-mono text-[11.5px] text-[#1C5D3A]">
+                      +{formatBRL(rfResult.netYield)} lucro líquido
+                    </p>
+                  </div>
 
-                  <Card>
-                    <CardContent className="p-4">
-                      <p className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-muted-foreground">
-                        Poder de Compra Real
-                      </p>
-                      <p className="mt-2 font-mono text-[20px] font-semibold tabular-nums">
-                        {formatBRL(rfResult.realNetTotal)}
-                      </p>
-                      <p className="mt-1 font-mono text-[11.5px] text-[#B45309]">
-                        Real: {formatPct(rfResult.realAnnualNetRate)} a.a.
-                      </p>
-                    </CardContent>
-                  </Card>
+                  <div className="p-4">
+                    <p className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-muted-foreground">
+                      Poder de Compra Real
+                    </p>
+                    <p className="mt-2 font-mono text-[20px] font-semibold tabular-nums text-foreground">
+                      {formatBRL(rfResult.realNetTotal)}
+                    </p>
+                    <p className="mt-1 font-mono text-[11.5px] text-muted-foreground">
+                      Real: {formatPct(rfResult.realAnnualNetRate)} a.a.
+                    </p>
+                  </div>
 
-                  <Card>
-                    <CardContent className="p-4">
-                      <p className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-muted-foreground">
-                        Impostos &amp; Taxas
-                      </p>
-                      <p className="mt-2 font-mono text-[20px] font-semibold tabular-nums text-[#991B1B]">
-                        -
-                        {formatBRL(
-                          rfResult.irAmount + rfResult.iofAmount + rfResult.custodyAmount
-                        )}
-                      </p>
-                      <p className="mt-1 font-mono text-[11.5px] text-muted-foreground">
-                        {rfTaxExempt
-                          ? "Isento de IR/IOF"
-                          : `IR ${formatPct(rfResult.irRate, 1)}${
-                              rfResult.iofRate > 0 ? ` · IOF ${rfResult.iofRate}%` : ""
-                            }`}
-                      </p>
-                    </CardContent>
-                  </Card>
+                  <div className="p-4">
+                    <p className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-muted-foreground">
+                      Impostos &amp; Taxas
+                    </p>
+                    <p className="mt-2 font-mono text-[20px] font-semibold tabular-nums text-[#991B1B]">
+                      -
+                      {formatBRL(
+                        rfResult.irAmount + rfResult.iofAmount + rfResult.custodyAmount
+                      )}
+                    </p>
+                    <p className="mt-1 font-mono text-[11.5px] text-muted-foreground">
+                      {rfTaxExempt
+                        ? "Isento de IR/IOF"
+                        : `IR ${formatPct(rfResult.irRate, 1)}${
+                            rfResult.iofRate > 0 ? ` · IOF ${rfResult.iofRate}%` : ""
+                          }`}
+                    </p>
+                  </div>
                 </div>
 
                 <Card>
